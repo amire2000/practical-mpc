@@ -1,0 +1,8 @@
+# Course design
+
+- [Practical MPC progression and first experiment](learning/practical-mpc.md)
+- [Scoring the ball's predictions](learning/trajectory-scoring.md)
+- [Prediction horizon, sequence search and feedback](learning/predict-search-replan.md)
+- [Homepage ball playground](learning/homepage-playground.md)
+- [PID and MPC on the same ball](learning/pid-versus-mpc.md)
+- [GitHub Pages deployment](integration/github-pages.md)

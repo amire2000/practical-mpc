@@ -1,0 +1,85 @@
+.ball-playground {
+  margin: 1rem 0;
+  padding: clamp(0.65rem, 3vw, 1rem);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.45rem;
+}
+
+.ball-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+  align-items: start;
+  gap: 0.6rem;
+}
+
+.ball-controls label { font-weight: 700; }
+
+.ball-controls input {
+  display: block;
+  width: 100%;
+  margin-top: 0.2rem;
+  padding: 0.36rem 0.45rem;
+  border: 1px solid var(--md-default-fg-color--light);
+  border-radius: 0.2rem;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  font: inherit;
+  font-weight: 400;
+}
+
+.ball-controls input:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+
+.ball-controls small {
+  color: var(--md-default-fg-color--light);
+  font-weight: 400;
+}
+
+.ball-controls .md-button { align-self: center; }
+
+.ball-readouts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ball-playground canvas {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 46vw, 360px);
+  border-radius: 0.3rem;
+  background: #f6f8fb;
+}
+
+.ball-results {
+  width: 100%;
+  margin-top: 0.6rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.ball-results caption {
+  padding: 0.3rem 0;
+  text-align: left;
+  font-weight: 700;
+}
+
+.ball-results th,
+.ball-results td {
+  padding: 0.35rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  text-align: left;
+}
+
+.ball-key {
+  display: inline-block;
+  width: 0.85rem;
+  margin-right: 0.3rem;
+  border-top: 3px solid var(--ball-color);
+  border-top-style: var(--ball-line);
+  vertical-align: middle;
+}

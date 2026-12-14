@@ -1,0 +1,47 @@
+site_name: Practical Model Predictive Control with Python
+site_description: Learn to implement MPC through visual Python simulations.
+site_url: https://amire2000.github.io/practical-mpc/
+repo_url: https://github.com/amire2000/practical-mpc
+theme:
+  name: material
+  features:
+    - content.code.copy
+extra_javascript:
+  - javascripts/sidebar-toggles.js
+  - javascripts/quiz.js
+  - javascripts/ball-playground.js
+  - javascripts/mermaid.mjs
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+extra_css:
+  - stylesheets/quiz.css
+  - stylesheets/mermaid.css
+  - stylesheets/course.css
+  - stylesheets/ball-playground.css
+markdown_extensions:
+  - admonition
+  - attr_list
+  - pymdownx.details
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.snippets:
+      check_paths: true
+      base_path:
+        - .
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Home: index.md
+  - Roadmap:
+      - Overview: roadmap.md
+      - Advanced syllabus: advanced-syllabus.md
+  - Syllabus: syllabus.md
+  - "Module 01: Predict movement": modules/01-predict-movement/index.md
+  - "Module 02: Score trajectories": modules/02-score-trajectories/index.md
+  - "Module 03: Prediction horizon": modules/03-prediction-horizon/index.md
+  - "Module 04: Brute-force MPC": modules/04-brute-force-mpc/index.md
+  - "Module 05: Receding horizon": modules/05-receding-horizon/index.md
+  - "Module 06: PID versus MPC": modules/06-pid-versus-mpc/index.md

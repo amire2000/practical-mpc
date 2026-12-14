@@ -1,0 +1,15 @@
+[project]
+name = "practical-mpc"
+version = "0.1.0"
+description = "Learn to implement model predictive control through Python simulations"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "mkdocs>=1.6.1",
+    "mkdocs-material>=9.7.7",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
