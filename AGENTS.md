@@ -15,6 +15,37 @@ structure. Keep requirements, syllabus, navigation, and lessons consistent;
 ask focused questions when a decision materially changes the course; and verify
 documentation builds after edits.
 
+## Practical teaching philosophy
+
+Write for Python programmers familiar with PID. Use the [syllabus](docs/syllabus.md)
+for module order, optional labs and readiness. Mark a lab runnable only after
+verifying its documented commands and results.
+
+- Follow the learning goals with a concrete problem and the behavior a learner
+  should expect. Describe relevant states, commands, targets, disturbances and
+  limits in everyday language with units.
+- Introduce a library when a problem motivates it. Explain why and when to
+  choose it, how to install and import it, what it computes, and what the
+  programmer must decide. Explain important calls, arguments, outputs and
+  common failures as they arise.
+- Teach only the mathematics needed to implement or interpret the example.
+  Define symbols and units, work through a numerical example and show the
+  corresponding Python. Introduce matrices when they simplify the code.
+  Use optional expandable sections for longer derivations and reserve formal
+  proofs for the advanced syllabus.
+- Build up the complete runnable solution in short steps. Include snippets
+  directly from the example source. Show the exact command, expected plot or
+  numerical result, and how to interpret it. Ask learners to predict the effect
+  of one change, run it and compare. Provide a worked exercise solution after
+  the prompt, separate from checkpoint feedback.
+- In controller labs, demonstrate a relevant disturbance or failure and explain
+  the response. Select meaningful measures such as tracking error, effort,
+  constraint violations, energy cost or decision time.
+
+Use a flexible editorial balance of roughly 50% Python implementation and
+library use, 25% visual explanation, 15% experiments and troubleshooting,
+and 10% essential mathematics.
+
 ## Code design rules
 
 Apply SOLID principles pragmatically: give modules and classes clear

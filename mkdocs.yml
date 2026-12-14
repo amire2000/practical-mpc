@@ -39,6 +39,7 @@ nav:
       - Overview: roadmap.md
       - Advanced syllabus: advanced-syllabus.md
   - Syllabus: syllabus.md
+  - Course examples: examples.md
   - "Module 01: Predict movement": modules/01-predict-movement/index.md
   - "Module 02: Score trajectories": modules/02-score-trajectories/index.md
   - "Module 03: Prediction horizon": modules/03-prediction-horizon/index.md
@@ -46,3 +47,10 @@ nav:
   - "Module 05: Receding horizon": modules/05-receding-horizon/index.md
   - "Module 06: PID versus MPC": modules/06-pid-versus-mpc/index.md
   - "Module 07: Constraints": modules/07-constraints/index.md
+  - "Module 08: Build a ball controller with an MPC library": modules/08-mpc-library/index.md
+  - "Module 09: Numerical optimization":
+      - Overview: modules/09-numerical-optimization/index.md
+      - Ball optimization with CasADi: modules/09-numerical-optimization/ball-opti.md
+      - Adaptive cruise control: modules/09-numerical-optimization/adaptive-cruise.md
+      - Ball solver comparison with SciPy: modules/09-numerical-optimization/ball-scipy.md
+      - Cruise solver comparison with CVXPY and OSQP: modules/09-numerical-optimization/cruise-qp.md

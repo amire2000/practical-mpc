@@ -108,4 +108,4 @@ Rerun the lab with `--speed-limit 4`. Predict how many plans are rejected and wh
 ??? success "Numerical check"
     All 243 plans are feasible. Even five consecutive +2 m/s² commands peak at 3.60 m/s. The lowest-cost plan peaks at 3.20 m/s, so it can accelerate past 2.00 m/s.
 
-[Next in the syllabus · Numerical optimization](../../syllabus.md#08-numerical-optimization)
+[Next · Build a ball controller with an MPC library](../08-mpc-library/index.md)

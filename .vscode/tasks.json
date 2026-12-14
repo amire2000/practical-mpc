@@ -6,6 +6,10 @@
       "type": "shell",
       "command": "uv run mkdocs build --strict",
       "group": "build",
+      "icon": {
+        "id": "tools",
+        "color": "terminal.ansiBlue"
+      },
       "problemMatcher": []
     },
     {
@@ -13,6 +17,23 @@
       "type": "shell",
       "command": "uv run mkdocs serve",
       "isBackground": true,
+      "icon": {
+        "id": "play",
+        "color": "terminal.ansiGreen"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Project: zip source",
+      "type": "shell",
+      "command": "uv run python scripts/zip_project.py",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "icon": {
+        "id": "file-zip",
+        "color": "terminal.ansiGreen"
+      },
       "problemMatcher": []
     }
   ]

@@ -9,6 +9,19 @@ dependencies = [
     "mkdocs-material>=9.7.7",
 ]
 
+[project.optional-dependencies]
+mpc = [
+    "do-mpc==5.1.2",
+    "numpy>=2.4.6",
+]
+optimization = [
+    "casadi>=3.8.2",
+    "cvxpy>=1.9.4",
+    "do-mpc==5.1.2",
+    "osqp>=1.1.3",
+    "scipy>=1.17.1",
+]
+
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",

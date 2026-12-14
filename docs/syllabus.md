@@ -1,6 +1,6 @@
 # Syllabus
 
-The course starts with a one-dimensional ball and builds toward trajectory tracking in a simulated quadcopter. Modules 01–07 are ready to run. Modules 08–16 are planned.
+The course starts with a one-dimensional ball and builds toward trajectory tracking in a simulated quadcopter. Modules 01–09 are ready to run. Modules 10–16 are planned.
 
 ## 01. Predict movement
 
@@ -32,37 +32,53 @@ Bound acceleration and reject predictions that exceed the speed limit. Show the 
 
 <a id="08-numerical-optimization"></a>
 
-## 08. Build a ball controller with an MPC library
+## [08. Build a ball controller with an MPC library](modules/08-mpc-library/index.md)
 
 Use the same one-dimensional ball and target from the earlier modules with the `do-mpc` library. Define the ball model, sampling time, target-tracking objective and acceleration and speed limits, then run the library controller in a closed loop. Plot the ball state, target and applied acceleration, and compare the library controller with the Module 05 controller. This is the course’s first module that configures an established MPC library instead of implementing the planning loop itself.
 
-## 09. Numerical optimization
+## [09. Numerical optimization](modules/09-numerical-optimization/index.md)
 
-Use `scipy.optimize.minimize` to search bounded continuous accelerations. Check solver success and compare cost and runtime with enumeration. Record that continuous inputs give the controller a different set of possible actions.
+In the [ball optimization lab](modules/09-numerical-optimization/ball-opti.md), start with one decision from the [Module 08 ball controller](modules/08-mpc-library/index.md). Use CasADi’s `Opti` interface to express the cost and limits directly and IPOPT to solve the problem. Match the initial state, model, horizon, weights and bounds. Check solver success and compare the first acceleration and the cost of the five future samples with do-mpc.
+
+**[Adaptive cruise control](modules/09-numerical-optimization/adaptive-cruise.md).** What happens when a lead car slows down? Use CasADi to predict the gap between two simulated cars. Choose a desired gap based on speed, bound acceleration and braking, and penalize abrupt command changes. Apply the first command and measure again. Plot the actual and desired gaps and compare the minimum gap and largest acceleration change with two penalty settings.
+
+**Optional solver comparisons.** Use [SciPy’s `minimize`](modules/09-numerical-optimization/ball-scipy.md) to solve the ball decision with Python functions for the cost and constraints. For the linear car model with a quadratic cost, use [CVXPY to express the problem and OSQP to solve it](modules/09-numerical-optimization/cruise-qp.md). Compare feasibility, first commands and solve times under matched conditions.
 
 ## 10. Tuning
 
-Vary the position, speed and effort weights and the horizon length. Predict the effect before each run and record one tradeoff per change.
+Reuse the do-mpc ball controller to isolate the effect of one setting at a time. Change the horizon or a position, speed or effort weight. Predict and measure the effect on settling time and control effort.
+
+**Room temperature control.** Use do-mpc to supply outdoor temperature and electricity price forecasts over the horizon. Decide when to heat a simulated room. Compare the electricity bill and time outside the comfort range with and without advance notice of a cold spell.
+
+**Optional lab · Connected water tanks.** Use do-mpc to predict how flow between two tanks changes with their water levels. Limit pump flow and respond to a sudden increase in demand. Plot both levels and measure recovery time and any overflow.
 
 ## 11. Two dimensions
 
-Track a line and then a circle with a point mass. Score position and velocity against the reference at the same time so the controller follows along the path.
+Track a line and then a circle. Use do-mpc’s time-varying parameters to supply a target position and velocity for each future sample. Compare tracking error with a controller that holds the current target fixed across its prediction.
+
+**Optional lab · Battery energy management.** Apply the same forecast idea to solar generation, demand and electricity prices. Use CVXPY and OSQP to schedule charging and discharging with linear energy balances and battery limits. Compare the bill with a simple charge-on-surplus rule using the same starting and ending charge.
 
 ## 12. State estimation
 
-Add noise to position readings and estimate velocity. Use a fixed random seed and compare true, measured and estimated signals.
+Hide the ball’s velocity and add repeatable noise to position readings. Compare differences between successive readings, a NumPy Kalman filter and do-mpc’s moving horizon estimator. The estimator fits a recent window of measurements to the motion model. First measure velocity error on the same recorded data. Then feed each estimate into the same controller and compare tracking error under the same noise sequence.
 
 ## 13. Nonlinear MPC
 
-Predict the motion of a differential-drive robot from speed and turn rate. Compare the paths generated by identical commands at different headings.
+**Warehouse robot.** Predict how heading changes the motion of a differential-drive robot. Track a clear path, then add a circular obstacle. CasADi lets you express the turning motion and clearance constraint together. Use multiple shooting to connect each predicted state to the next through the motion model. Plot planned and executed paths and check minimum clearance between samples as well as at sample times.
+
+**Optional lab · Pendulum swing-up.** Use CasADi to plan a torque-limited swing from hanging down to upright. Try two initial guesses for the torque sequence. Record solver success and plot the final angle error and angular speed to check whether the pendulum settles.
 
 ## 14. Vertical quadcopter
 
-Simulate altitude, vertical speed and gravity. Verify hover before changing altitude and penalize thrust deviations from the hover command.
+Simulate altitude, vertical speed and gravity. Verify hover before commanding an altitude change. Penalize thrust deviations from hover.
+
+**Uncertain payload.** Use do-mpc to plan for several possible masses in one optimization. Compare this robust controller with one that assumes a single mass. Run both over the same simulated payloads and report altitude error, thrust-limit violations and decision time.
 
 ## 15. Planar quadcopter
 
-Add pitch and horizontal motion. Plot how tilting redirects thrust and changes its vertical component.
+Plan a sideways maneuver that starts and ends at hover. Use CasADi to model how pitch redirects thrust and to enforce pitch and thrust limits. Plot horizontal position, altitude, pitch and thrust. Check the final hover state and limits before moving to 3D.
+
+**Optional lab · Real-time solver benchmark.** Reuse the Module 13 robot so the model stays familiar. Use acados to generate a solver for repeated control decisions. Compare it with CasADi and IPOPT on the same route with matching dynamics, limits and sample period. Measure typical and worst solve times, count missed control deadlines and compare tracking errors.
 
 ## 16. 3D quadcopter
 
@@ -70,4 +86,4 @@ Validate hover and smooth trajectory tracking in PyBullet. Deliver a simulation 
 
 ## Tools and prerequisites
 
-Start with Python and Matplotlib. Bring in NumPy for scoring and analysis, `do-mpc` with CasADi for the library-based ball controller, SciPy for numerical optimization, and PyBullet for the capstone. CasADi is also useful directly when nonlinear models benefit from it. State-space notation and matrices enter when they simplify the implementation. LQR is optional.
+Start with Python, Matplotlib and familiarity with PID. Use NumPy for numerical experiments. Module 08 introduces do-mpc and Module 09 opens up the optimization with CasADi and IPOPT. Install additional tools as each lab requires them. The capstone uses PyBullet to simulate the vehicle independently of the controller. For deeper theory, see the [advanced syllabus](advanced-syllabus.md).

@@ -2,9 +2,9 @@
 
 A visual, simulation-first course for a Python programmer familiar with PID. Start with a ball moving along a line. Finish by evaluating a simulated quadcopter in PyBullet. Learn each mathematical idea when it helps explain an observed behavior. LQR is optional.
 
-## Start here with Codex
+Use the [syllabus](../docs/syllabus.md) for the current 16-module sequence, lab choices and readiness. The [roadmap](../docs/roadmap.md) summarizes the milestones.
 
-> Read PRACTICAL_MPC.md and the repository instructions. Implement Module 01 in the existing uv project, or initialize one if needed. Write a short Markdown lesson, a runnable Python example and a focused physics test. Show three possible futures from the same starting state. Include an interactive view and a headless PNG export. Run the test and example, then document the commands and observations in README.md. Leave later modules for future sessions.
+## First experiment
 
 **First experiment** — A ball is rolling toward a marker at 10 m. It starts at 0 m moving at 2 m/s. What happens during the next second if it brakes, coasts or accelerates?
 
@@ -29,26 +29,6 @@ Imagine parking a car. You want to reach a position and stop there. A good contr
 5. Apply only its first command. Measure again and repeat.
 
 This last step is the receding horizon principle. The controller can change its plan when a disturbance makes the previous prediction inaccurate.
-
-## Roadmap
-
-| Module | Build or explore | Check your understanding |
-|---|---|---|
-| 01 · Predict movement | Simulate a ball in one dimension. | Reproduce all three endpoints above. |
-| 02 · Score trajectories | Add squared position error and weighted speed cost. | Compare passing the marker at speed with stopping just short. |
-| 03 · Prediction horizon | Plot the same motion over 1, 2 and 4 seconds. | Explain how sample time and step count determine how far ahead you see. |
-| 04 · Brute-force MPC | Enumerate five-step command sequences. | Identify the cheapest of 243 candidates and show its first command. |
-| 05 · Receding horizon | Animate the loop and introduce a brief push. | Show the old prediction and the revised plan after the push. |
-| 06 · PID versus MPC | Run both controllers on the same ball. | Compare overshoot, stopping error and computation time under identical limits. |
-| 07 · Constraints | Limit acceleration and reject predictions that exceed a speed limit. | Mark rejected paths and handle the case where none are feasible. |
-| 08 · Numerical optimization | Replace enumeration with scipy.optimize.minimize and continuous bounded actions. | Check solver success and compare cost and runtime. Continuous actions change the available choices. |
-| 09 · Tuning | Vary position, speed and effort weights and horizon length. | Predict each change before running it. Record one tradeoff per experiment. |
-| 10 · Two dimensions | Track a line, then a circle with a point mass. | Score against time-matched reference positions and velocities so movement along the path is rewarded. |
-| 11 · State estimation | Add noisy position readings and estimate velocity. | Compare true, measured and estimated values using a fixed noise seed. |
-| 12 · Nonlinear MPC | Simulate a differential-drive robot using speed and turn rate. | Explain why identical speed commands produce different paths at different headings. |
-| 13 · Vertical quadcopter | Simulate altitude, vertical speed and gravity. | Verify hover before trying altitude changes. Penalize deviations from hover thrust. |
-| 14 · Planar quadcopter | Introduce pitch and horizontal motion. | Plot how tilting changes the vertical component of thrust. |
-| 15 · 3D quadcopter | Validate hover and smooth trajectory tracking in PyBullet. | Compare PID and MPC under the same initial conditions, disturbances and limits. |
 
 ## Reference implementation for Modules 01–05
 
@@ -103,27 +83,8 @@ Each line shows the state after applying the command. The cost belongs to the pl
 - Add sliders progressively for horizon, position weight, velocity weight, effort weight, acceleration limit and playback speed. Keep playback speed independent of the physics time step.
 - For the PID comparison, give both controllers the same sampling period, initial state and acceleration bounds. Record whether MPC commands are discrete or continuous. Define a stopping tolerance for both position and speed before measuring settling time.
 
-## Tools and mathematics
+## Teaching and tools
 
-| When | Python tools | Concepts |
-|---|---|---|
-| First simulations | Pure Python, Matplotlib and widgets | Position, speed, acceleration, seconds and units |
-| Scoring and tuning | NumPy and Matplotlib | Squared error and weighted sums |
-| Continuous optimization | SciPy | Decision variables, bounds and feasible solutions |
-| Robot simulation | CasADi when useful | Vectors, orientation and nonlinear prediction |
-| Final project | PyBullet | Coordinate frames and simulation timing |
-
-Use uv to add dependencies as needed. Start with `uv add matplotlib` and `uv add --dev pytest`. Introduce matrices and state-space notation once they simplify a working example. Revisit LQR, quadratic programming and Jacobians when useful. Riccati derivations and formal stability proofs can wait.
-
-## Lesson template
-
-1. Pose a physical problem.
-2. Ask how a human would solve it.
-3. Visualize the expected behavior.
-4. Implement the smallest runnable example.
-5. Change one parameter at a time.
-6. Explain what changed and why.
-7. Introduce only the mathematics needed to explain the result.
-8. End with an exercise and a numerical check.
+Follow the [practical teaching guidelines](../AGENTS.md#practical-teaching-philosophy). Start with the physical behavior, run the Python solution and explain the result. Introduce each library through the problem it solves. The [syllabus](../docs/syllabus.md#tools-and-prerequisites) lists the tools in order of use.
 
 Keep each lesson reproducible. Record the command, parameters, plot and observation before moving on. The final deliverable is a simulation benchmark with tracking error, control effort, constraint violations and decision time.

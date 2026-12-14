@@ -13,13 +13,14 @@ uv run mkdocs serve
 
 Open <http://127.0.0.1:8000/>. Run `uv run mkdocs build --strict` to build the static site in `site/`.
 
-- [Syllabus](docs/syllabus.md) covers all 15 modules.
+- The [syllabus](docs/syllabus.md) tracks the 16 modules and optional labs. Modules 01–09 are runnable and 10–16 are planned.
 - [Module 01 · Predict movement](docs/modules/01-predict-movement/index.md) is implemented.
 - [Module 02 · Score trajectories](docs/modules/02-score-trajectories/index.md) compares position error and speed costs.
 - [Module 03 · Prediction horizon](docs/modules/03-prediction-horizon/index.md), [Module 04 · Brute-force MPC](docs/modules/04-brute-force-mpc/index.md), and [Module 05 · Receding horizon](docs/modules/05-receding-horizon/index.md) build and run a feedback controller.
 - [Module 06 · PID versus MPC](docs/modules/06-pid-versus-mpc/index.md) benchmarks both controllers on the same ball.
 - [Module 07 · Constraints](docs/modules/07-constraints/index.md) filters predicted paths by a hard speed limit.
-- [Practical roadmap](references/PRACTICAL_MPC.md) is the course source. The [longer roadmap](references/MPC_ROADMAP.md) is archived separately.
+- [Module 08 · Build a ball controller with an MPC library](docs/modules/08-mpc-library/index.md) configures and runs do-mpc on the same ball.
+- The [practical reference](references/PRACTICAL_MPC.md) includes the first experiments. The [longer roadmap](references/MPC_ROADMAP.md) is archived separately.
 
 ## Reproduce Module 01
 
