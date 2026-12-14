@@ -18,6 +18,7 @@ Open <http://127.0.0.1:8000/>. Run `uv run mkdocs build --strict` to build the s
 - [Module 02 · Score trajectories](docs/modules/02-score-trajectories/index.md) compares position error and speed costs.
 - [Module 03 · Prediction horizon](docs/modules/03-prediction-horizon/index.md), [Module 04 · Brute-force MPC](docs/modules/04-brute-force-mpc/index.md), and [Module 05 · Receding horizon](docs/modules/05-receding-horizon/index.md) build and run a feedback controller.
 - [Module 06 · PID versus MPC](docs/modules/06-pid-versus-mpc/index.md) benchmarks both controllers on the same ball.
+- [Module 07 · Constraints](docs/modules/07-constraints/index.md) filters predicted paths by a hard speed limit.
 - [Practical roadmap](references/PRACTICAL_MPC.md) is the course source. The [longer roadmap](references/MPC_ROADMAP.md) is archived separately.
 
 ## Reproduce Module 01
@@ -58,3 +59,12 @@ uv run python examples/06-pid-versus-mpc/ball-benchmark/compare_controllers.py -
 ```
 
 The benchmark prints sampled overshoot, final position error, settling time and median decision latency. Both controllers use the same plant, sampling and acceleration bounds.
+
+## Reproduce Module 07
+
+```bash
+uv run --locked python examples/07-constraints/speed-limit/constrain_speed.py --save outputs/speed-constraint.png
+uv run --locked python examples/07-constraints/speed-limit/constrain_speed.py --speed-limit 1 --save outputs/no-feasible-plan.png
+```
+
+The first run selects the cheapest of 171 feasible plans. The second run rejects all 243 plans and applies one bounded braking command.

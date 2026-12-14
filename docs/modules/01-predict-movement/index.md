@@ -25,6 +25,10 @@ Position tells you where the ball is. Signed velocity tells you how fast it is m
   <p class="quiz-result" aria-live="polite"></p>
 </fieldset>
 
+Each curve starts at the same state at time zero. The next dot is the first prediction, at 0.2 s.
+
+![Time plots from 0 to 1 second. The three paths reach 1, 2 and 3 metres, below the marker at 10 metres. Their final velocities are 0, 2 and 4 metres per second.](images/three-futures.png)
+
 ---
 
 ## Advance one sample
@@ -51,7 +55,7 @@ For the first braking step, the ball starts at 0 m with velocity 2 m/s. The coas
 
 ## Run the experiment
 
-The example keeps the acceleration fixed within each one-second trial and restarts all three trials from the same state. Each curve shows the initial state at time zero followed by five predicted samples.
+The example keeps the acceleration fixed within each one-second trial and restarts all three trials from the same state.
 
 ??? example "Python source for the motion model and prediction"
     ```python
@@ -92,11 +96,34 @@ Check the endpoints by hand. Over one second each trial gains the 2 m it would h
   <p class="quiz-result" aria-live="polite"></p>
 </fieldset>
 
+!!! tip "Open the PNG from the terminal"
+    On Linux, run this command from the course directory after exporting the plot. It opens the PNG in your default image viewer.
+
+    ```bash
+    xdg-open outputs/three-futures.png
+    ```
+
 ---
 
 ## Exercise · Move the marker to 1 m
 
-Before moving the slider, predict which command reaches 1 m at rest and which commands cross it while still moving. For a headless run, add `--target 1` to the export command and choose a new output filename.
+Predict which candidate reaches 1 m at rest and which candidates cross it while still moving. Then choose either way to check.
+
+**Interactive plot.** From the course directory, run this command to open the Matplotlib window.
+
+```bash
+uv run --locked python examples/01-predict-movement/ball-on-a-line/predict_movement.py
+```
+
+Drag the **Marker (m)** slider below the velocity plot until it reads about **1 m**. Watch the red dotted line in the upper position plot move from 10 m to 1 m. Where each path meets that line, read the velocity at the same time in the lower plot.
+
+**PNG export.** Set the marker to exactly 1 m with this command, then open `outputs/marker-at-1m.png`.
+
+```bash
+uv run --locked python examples/01-predict-movement/ball-on-a-line/predict_movement.py --target 1 --save outputs/marker-at-1m.png
+```
+
+On Linux, you can open the PNG with `xdg-open outputs/marker-at-1m.png`.
 
 ??? success "Numerical check"
     Braking arrives at 1 m with 0 m/s at the one-second endpoint. Coasting crosses 1 m at 0.5 s with a velocity of 2 m/s. Accelerating crosses a little earlier, at about 0.414 s with a velocity of about 2.83 m/s. If the goal is to pass the marker as early as possible, accelerating wins among these trials. If the goal is to stop on the marker, braking wins.

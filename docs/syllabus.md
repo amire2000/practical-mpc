@@ -1,6 +1,6 @@
 # Syllabus
 
-The course starts with a one-dimensional ball and builds toward trajectory tracking in a simulated quadcopter. Modules 01–06 are ready to run. Modules 07–15 are planned.
+The course starts with a one-dimensional ball and builds toward trajectory tracking in a simulated quadcopter. Modules 01–07 are ready to run. Modules 08–15 are planned.
 
 ## 01. Predict movement
 
@@ -26,7 +26,7 @@ Apply the first command, read the new state and plan again. Add a brief push and
 
 Run both controllers on the same ball with the same initial state, sampling period and acceleration bounds. Compare overshoot, stopping error and decision time. Define tolerances for position and speed before measuring settling time.
 
-## 07. Constraints
+## [07. Constraints](modules/07-constraints/index.md)
 
 Bound acceleration and reject predictions that exceed the speed limit. Show the rejected paths and define what the simulator should do when no plan is feasible.
 

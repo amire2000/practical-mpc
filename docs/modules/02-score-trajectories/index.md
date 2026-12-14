@@ -12,7 +12,7 @@
 
 ## Would you rather pass the marker or stop short?
 
-The ball starts at 0 m and 2 m/s, as in Module 01. Move the marker to **1.5 m**. After one second of braking, the ball stops at **1 m**. If it coasts, it passes the marker and ends at **2 m** while still moving at **2 m/s**. Both end half a metre from the marker. Which outcome would you prefer if you were trying to park?
+The ball starts at 0 m and 2 m/s, as in Module 01. Move the marker to **1.5 m**. After one second of braking, the ball stops at **1 m**. If it coasts, its acceleration is zero, so it keeps moving at **2 m/s**. It passes the marker and is at **2 m** when the one-second prediction ends. If we simulate another second of coasting, it reaches **4 m**. At the one-second mark, both predictions put the ball half a metre from the marker. Which outcome would you prefer if you were trying to park?
 
 Give each outcome a cost. A lower cost means the predicted motion better matches what you asked the controller to do.
 
@@ -20,13 +20,31 @@ Give each outcome a cost. A lower cost means the predicted motion better matches
 
 ## Score one sample
 
-Subtract the predicted position from the marker position and square the difference. Being 0.5 m short and being 0.5 m past the marker both contribute 0.25 to the score. Squaring also makes large errors count more. Doubling the error multiplies its cost by four.
-
-The desired velocity is zero, so the speed contribution is the squared velocity multiplied by a tunable weight. At speed weight 0.5, the last braking sample costs `0.25 + 0.5 × 0² = 0.25`. The last coasting sample costs `0.25 + 0.5 × 2² = 2.25`.
+**Position cost** measures how far the ball is from the marker. Subtract the predicted position from the marker position and square the difference. Errors of the same size on either side of the marker give the same position cost.
 
 ```text
-sample cost = (marker position − predicted position)² + speed weight × predicted velocity²
+position cost = (marker position − predicted position)²
 ```
+
+**Sample cost** adds the cost of moving at that sample. The desired velocity is zero, so multiply the squared predicted velocity by the speed weight.
+
+```text
+sample cost = position cost + speed weight × predicted velocity²
+```
+
+At **1.0 s**, substitute the marker position **1.5 m**, the speed weight **0.5**, and each candidate's predicted position and velocity.
+
+- **Brake · 1 m, 0 m/s**<br>
+  Position cost = `(1.5 − 1)² = (+0.5)² = 0.25`<br>
+  Sample cost = `(1.5 − 1)² + 0.5 × 0² = 0.25 + 0 = 0.25`
+- **Coast · 2 m, 2 m/s**<br>
+  Position cost = `(1.5 − 2)² = (−0.5)² = 0.25`<br>
+  Sample cost = `(1.5 − 2)² + 0.5 × 2² = 0.25 + 2.00 = 2.25`
+- **Accelerate · 3 m, 4 m/s**<br>
+  Position cost = `(1.5 − 3)² = (−1.5)² = 2.25`<br>
+  Sample cost = `(1.5 − 3)² + 0.5 × 4² = 2.25 + 8.00 = 10.25`
+
+Braking and coasting each contribute **0.25** from position error. Coasting adds **2.00** for speed, giving it the higher full cost at this sample.
 
 <fieldset class="quiz" data-answer="same" data-explanation="Squaring the errors of +0.5 m and −0.5 m gives 0.25 in both cases.">
   <legend>How do the position costs compare at 1 m and 2 m with a marker at 1.5 m?</legend>

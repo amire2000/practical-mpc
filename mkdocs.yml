@@ -45,3 +45,4 @@ nav:
   - "Module 04: Brute-force MPC": modules/04-brute-force-mpc/index.md
   - "Module 05: Receding horizon": modules/05-receding-horizon/index.md
   - "Module 06: PID versus MPC": modules/06-pid-versus-mpc/index.md
+  - "Module 07: Constraints": modules/07-constraints/index.md

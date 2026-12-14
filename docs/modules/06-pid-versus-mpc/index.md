@@ -105,4 +105,4 @@ uv run python examples/06-pid-versus-mpc/ball-benchmark/compare_controllers.py -
 ??? success "Numerical check"
     PID overshoots by about 0.053 m and settles at 5.40 s. MPC stays below the marker and stops at 9.88 m, leaving a 0.12 m error. It stays outside the 0.10 m position band at the end of this run.
 
-[Next in the syllabus · Constraints](../../syllabus.md#07-constraints)
+[Next · Constraints](../07-constraints/index.md)

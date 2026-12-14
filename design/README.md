@@ -6,3 +6,4 @@
 - [Homepage ball playground](learning/homepage-playground.md)
 - [PID and MPC on the same ball](learning/pid-versus-mpc.md)
 - [GitHub Pages deployment](integration/github-pages.md)
+- [Speed limits in the ball MPC search](learning/speed-constraints.md)
