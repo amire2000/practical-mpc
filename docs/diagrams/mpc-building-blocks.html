@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MPC building blocks and feedback</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@600&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: #f5f5f5; }
+    .diagram-container { overflow-x: auto; }
+    .diagram-container:focus-visible { outline: 2px solid #4f5d75; outline-offset: -2px; }
+    svg { display: block; width: 664px; min-width: 664px; margin-inline: auto; }
+    text { fill: #2d3142; font: 600 12px Geist, system-ui, sans-serif; text-anchor: middle; }
+    .detail { fill: #5a6580; font: 400 9px 'Geist Mono', ui-monospace, monospace; }
+    .arrow-label { fill: #4f5d75; font: 400 8px 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.06em; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { width: 100%; max-width: 664px; min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="diagram-container" role="region" aria-label="MPC diagram, scroll horizontally on narrow screens" tabindex="0">
+    <svg viewBox="0 0 664 188" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mpc-building-blocks-title mpc-building-blocks-desc">
+      <title id="mpc-building-blocks-title">MPC building blocks and feedback</title>
+      <desc id="mpc-building-blocks-desc">Measure position and velocity, predict motion with a model over a horizon, choose the lowest-cost plan within limits, apply its first command, then measure again.</desc>
+      <defs>
+        <marker id="mpc-building-blocks-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+        </marker>
+      </defs>
+
+      <rect width="664" height="188" fill="#f5f5f5"/>
+      <g fill="none" stroke="#4f5d75" stroke-width="1.5">
+        <path d="M 148 72 H 174.5" marker-end="url(#mpc-building-blocks-arrow)"/>
+        <path d="M 316 72 H 342.5" marker-end="url(#mpc-building-blocks-arrow)"/>
+        <path d="M 480 72 H 506.5" marker-end="url(#mpc-building-blocks-arrow)"/>
+        <path d="M 566 104 V 140 Q 566 148 558 148 H 102 Q 94 148 94 140 V 105.5"
+              stroke-dasharray="5 4" marker-end="url(#mpc-building-blocks-arrow)"/>
+      </g>
+      <rect x="288" y="128" width="84" height="12" fill="#f5f5f5"/>
+      <text class="arrow-label" x="330" y="137">MEASURE AGAIN</text>
+
+      <g>
+        <rect x="40" y="40" width="108" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="40" y="40" width="108" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580"/>
+        <text x="94" y="69">Read ball state</text>
+        <text class="detail" x="94" y="85">Position, velocity</text>
+      </g>
+      <g>
+        <rect x="176" y="40" width="140" height="64" rx="6" fill="#f5f5f5" stroke="#2d3142"/>
+        <text x="246" y="69">Predict motion</text>
+        <text class="detail" x="246" y="85">Model + horizon</text>
+      </g>
+      <g>
+        <rect x="344" y="40" width="136" height="64" rx="6" fill="#f5f5f5" stroke="#2d3142"/>
+        <text x="412" y="69">Optimize the plan</text>
+        <text class="detail" x="412" y="85">Cost + constraints</text>
+      </g>
+      <g>
+        <rect x="508" y="40" width="116" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="508" y="40" width="116" height="64" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.5"/>
+        <text x="566" y="69">Apply first action</text>
+        <text class="detail" x="566" y="85">One sample</text>
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

@@ -2,6 +2,20 @@
 
 Build a controller that predicts what a system will do before choosing its next command. Start with a ball rolling toward a marker. Work toward a PyBullet benchmark that compares MPC and PID on the same simulated quadcopter.
 
+## What is an MPC controller?
+
+Model predictive control (MPC) uses the current state to plan a sequence of commands over a short window into the future. For the ball, the state is its position and velocity, and each command is an acceleration.
+
+- **Prediction model** simulates where the ball will go for a proposed sequence of accelerations.
+- **Prediction horizon** sets how far ahead to look. Five steps of 0.2 s give a one-second horizon.
+- **Cost function** gives each prediction a score. A ball far from the marker or still moving quickly gets a higher cost in this course.
+- **Constraints** set the allowed accelerations and speeds.
+- **Optimizer** finds the lowest-cost plan among the plans that satisfy the constraints.
+
+The controller applies only the first command, reads the new state, and plans again. This is called a **receding horizon**. See the [feedback loop on the roadmap](roadmap.md#from-prediction-to-feedback).
+
+<iframe src="diagrams/mpc-building-blocks.html" title="MPC building blocks and feedback" height="208" style="display: block; width: 100%; max-width: 664px; margin-inline: auto; border: 0;"></iframe>
+
 ## Ball playground
 
 **Try to find a command that brings the ball to the target at rest.** Each candidate starts at 0 m and 2 m/s and holds one acceleration. With the default settings, braking reaches the 1 m target at 0 m/s. Coasting and accelerating both pass it while still moving.
