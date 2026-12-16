@@ -44,6 +44,14 @@ In the [ball optimization lab](modules/09-numerical-optimization/ball-opti.md), 
 
 **Optional solver comparisons.** Use [SciPy’s `minimize`](modules/09-numerical-optimization/ball-scipy.md) to solve the ball decision with Python functions for the cost and constraints. For the linear car model with a quadratic cost, use [CVXPY to express the problem and OSQP to solve it](modules/09-numerical-optimization/cruise-qp.md). Compare feasibility, first commands and solve times under matched conditions.
 
+**Solver selection guide.** Start with the structure of your MPC problem.
+
+- For smooth nonlinear dynamics, costs or constraints, start with **IPOPT** through CasADi. Use the ball lab to learn this interface before applying it to a nonlinear model. [CasADi documentation](https://web.casadi.org/docs/)
+- For linear dynamics and constraints with a convex quadratic cost, start with **OSQP**. The cruise lab gives you a worked example of the same quadratic program solved by OSQP and IPOPT. [OSQP documentation](https://osqp.org/docs/solver/index.html)
+- If you want to compare more quadratic programming solvers, consider **ProxQP**, **qpOASES**, **HiGHS** and **QRQP**. Check which plugins your CasADi installation provides. [CasADi solver plugins](https://web.casadi.org/api/html/db/d30/group__conic.html)
+
+Keep the model, horizon, weights and limits fixed. Compare the first control command and maximum constraint violation at comparable accuracy. Try this on two matched cruise snapshots in the [IPOPT and OSQP exercise](modules/09-numerical-optimization/cruise-qp.md#exercise-compare-ipopt-and-osqp). For a controller running in a loop, compare median and worst observed solve times and count missed deadlines against the controller’s sample period.
+
 ## 10. Tuning
 
 Reuse the do-mpc ball controller to isolate the effect of one setting at a time. Change the horizon or a position, speed or effort weight. Predict and measure the effect on settling time and control effort.

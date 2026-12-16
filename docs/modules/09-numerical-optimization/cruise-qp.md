@@ -67,12 +67,16 @@ The graph should show overlapping predicted gaps and commands. Both solvers chos
 
 ---
 
-## Exercise
+## Exercise · Compare IPOPT and OSQP
 
-Change the previous acceleration from −0.4 to −1.5 m/s². Predict which part of the plan will respond first.
+1. Run the command above with the original measurements. For each solver, record the first acceleration, reported bound violation and median decision time.
+2. Predict whether the first command will brake harder or more gently if the car was already braking at −1.5 m/s². Open `examples/09-numerical-optimization/cruise-qp/compare_cruise_solvers.py` and change the fourth value in `measurements` from `-0.4` to `-1.5`. Run the same command again and record both rows. Each run gives both solvers the same measurements, horizon, cost and bounds.
+3. Check whether the first commands agree and whether either solver reports a bound violation. For each snapshot, divide the IPOPT median by the OSQP median. A ratio above 1 means the OSQP solve call was faster in that run. Repeat the timing and see whether the ranking holds. Restore the original measurement when finished.
 
 ??? success "Worked solution"
-    Change the fourth item of `measurements` to `-1.5`. The first command shifts toward stronger braking because the first change penalty references that previous acceleration. The two solver plans should still agree within tolerance.
+    Both solvers give about −1.5711 m/s² for the original snapshot and −2.1900 m/s² for the modified snapshot, with zero reported bound violation in both cases. The first command shifts toward stronger braking because the cost penalizes changes from the previous command. The script also checks agreement across the full command sequence.
+
+    Use your own median times for the ratio. The timing includes the CVXPY and CasADi interfaces and repeats one fixed decision per snapshot. It measures how those two solver setups perform in this exercise.
 
 ---
 
