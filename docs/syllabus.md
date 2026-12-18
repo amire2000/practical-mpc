@@ -1,6 +1,6 @@
 # Syllabus
 
-The course starts with a one-dimensional ball and builds toward trajectory tracking in a simulated quadcopter. Modules 01–09 are ready to run. Modules 10–16 are planned.
+The course starts with a one-dimensional ball and builds toward trajectory tracking in a simulated quadcopter. Modules 01–09 are ready to run. Module 10 has runnable heater prediction and MPC tuning exercises, with later exercises planned. Modules 11–16 are planned.
 
 ## 01. Predict movement
 
@@ -52,11 +52,15 @@ In the [ball optimization lab](modules/09-numerical-optimization/ball-opti.md), 
 
 Keep the model, horizon, weights and limits fixed. Compare the first control command and maximum constraint violation at comparable accuracy. Try this on two matched cruise snapshots in the [IPOPT and OSQP exercise](modules/09-numerical-optimization/cruise-qp.md#exercise-compare-ipopt-and-osqp). For a controller running in a loop, compare median and worst observed solve times and count missed deadlines against the controller’s sample period.
 
-## 10. Tuning
+## [10. Tuning](modules/10-tuning/index.md)
 
 Reuse the do-mpc ball controller to isolate the effect of one setting at a time. Change the horizon or a position, speed or effort weight. Predict and measure the effect on settling time and control effort.
 
-**Room temperature control.** Use do-mpc to supply outdoor temperature and electricity price forecasts over the horizon. Decide when to heat a simulated room. Compare the electricity bill and time outside the comfort range with and without advance notice of a cold spell.
+**[Heater control, from a metal block to a room](modules/10-tuning/heater-control/index.md).** Predict how a heated block warms and cools using one temperature state. Use do-mpc to track a temperature target under a heater power limit. Change the horizon and compare rise time, overshoot and energy use.
+
+[Extend the model to room heating](modules/10-tuning/heater-control/03-schedule-room-heating.md). Use do-mpc to plan with outdoor temperature and electricity price forecasts. Compare the electricity bill and time outside the comfort range with and without advance notice of a cold spell and a price increase.
+
+[Recover from a door opening](modules/10-tuning/heater-control/04-door-disturbance.md) and measure time outside the comfort range. Then [compare CasADi and CVXPY solver combinations](modules/10-tuning/heater-control/05-compare-solvers.md) on the same heater problem. An optional extension adds a wall temperature state.
 
 **Optional lab · Connected water tanks.** Use do-mpc to predict how flow between two tanks changes with their water levels. Limit pump flow and respond to a sudden increase in demand. Plot both levels and measure recovery time and any overflow.
 

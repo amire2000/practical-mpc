@@ -29,4 +29,4 @@ CasADi represents the motion and cost as symbolic expressions. IPOPT solves the 
 
 ---
 
-[Prerequisite · Module 08](../08-mpc-library/index.md) · [Start with the ball optimization](ball-opti.md) · [Next module · Tuning (planned)](../../syllabus.md#10-tuning)
+[Prerequisite · Module 08](../08-mpc-library/index.md) · [Start with the ball optimization](ball-opti.md) · [Next module · Tuning](../10-tuning/index.md)

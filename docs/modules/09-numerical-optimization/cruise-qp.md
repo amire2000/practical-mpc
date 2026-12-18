@@ -80,4 +80,4 @@ The graph should show overlapping predicted gaps and commands. Both solvers chos
 
 ---
 
-[Previous topic](ball-scipy.md) · [Next module · Tuning (planned)](../../syllabus.md#10-tuning)
+[Previous topic](ball-scipy.md) · [Next module · Tuning](../10-tuning/index.md)

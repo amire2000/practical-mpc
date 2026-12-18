@@ -9,3 +9,4 @@
 - [Speed limits in the ball MPC search](learning/speed-constraints.md)
 - [A ball controller with do-mpc](learning/mpc-library.md)
 - [Numerical optimization labs](learning/numerical-optimization.md)
+- [Module 10 heater control](learning/heater-control.md)

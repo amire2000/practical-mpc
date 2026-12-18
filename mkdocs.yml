@@ -10,6 +10,7 @@ extra_javascript:
   - javascripts/sidebar-toggles.js
   - javascripts/quiz.js
   - javascripts/ball-playground.js
+  - modules/10-tuning/heater-control/playground.js
   - javascripts/mermaid.mjs
   - javascripts/mathjax.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
@@ -54,3 +55,12 @@ nav:
       - Adaptive cruise control: modules/09-numerical-optimization/adaptive-cruise.md
       - Ball solver comparison with SciPy: modules/09-numerical-optimization/ball-scipy.md
       - Cruise solver comparison with CVXPY and OSQP: modules/09-numerical-optimization/cruise-qp.md
+  - "Module 10: Tuning":
+      - Overview: modules/10-tuning/index.md
+      - Heater control:
+          - Overview: modules/10-tuning/heater-control/index.md
+          - Stage 1 · Predict temperature: modules/10-tuning/heater-control/01-predict-temperature.md
+          - Stage 2 · Track temperature: modules/10-tuning/heater-control/02-track-temperature.md
+          - Stage 3 · Schedule room heating: modules/10-tuning/heater-control/03-schedule-room-heating.md
+          - Stage 4 · Door disturbance: modules/10-tuning/heater-control/04-door-disturbance.md
+          - Stage 5 · Compare solvers: modules/10-tuning/heater-control/05-compare-solvers.md

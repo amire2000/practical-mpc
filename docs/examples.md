@@ -1,6 +1,6 @@
 # Course examples
 
-Modules 01–09 have implemented examples. Modules 10–16 describe planned examples, including optional labs. See the [syllabus](syllabus.md) for learning goals and course order.
+Modules 01–09 have implemented examples. Module 10 also has a heater prediction playground and runnable heating experiments. Later exercises are listed as planned. See the [syllabus](syllabus.md) for learning goals and course order.
 
 ## Implemented examples
 
@@ -18,13 +18,18 @@ Modules 01–09 have implemented examples. Modules 10–16 describe planned exam
 | 09 | [Adaptive cruise control](modules/09-numerical-optimization/adaptive-cruise.md) | Predict the gap when the lead car slows. Bound acceleration and braking and penalize abrupt command changes. | CasADi |
 | 09 | [Alternative ball optimizer (optional)](modules/09-numerical-optimization/ball-scipy.md) | Express the cost and constraints as Python functions and solve with `minimize`. | SciPy |
 | 09 | [Cruise control solver comparison (optional)](modules/09-numerical-optimization/cruise-qp.md) | Express the linear car model and quadratic cost as a quadratic program. Compare feasibility, commands and solve times. | CVXPY, OSQP |
+| 10 | [Predict a heated block’s temperature](modules/10-tuning/heater-control/01-predict-temperature.md) | Apply a preset heater power, then predict passive cooling. | JavaScript, Python |
+| 10 | [Track temperature with MPC](modules/10-tuning/heater-control/02-track-temperature.md) | Compare two horizons using temperature, applied power, and energy use. | do-mpc, Matplotlib |
+| 10 | [Schedule room heating](modules/10-tuning/heater-control/03-schedule-room-heating.md) | Compare weather and price forecasts with holding current conditions. Measure the bill and comfort. | do-mpc, Matplotlib |
+| 10 | [Recover from a door opening](modules/10-tuning/heater-control/04-door-disturbance.md) | Add unexpected heat loss and measure comfort and recovery. | do-mpc, Matplotlib |
+| 10 | [Compare heater solvers](modules/10-tuning/heater-control/05-compare-solvers.md) | Compare CasADi + IPOPT, CasADi + OSQP, and CVXPY + OSQP on the same heater problem. | CasADi, CVXPY, IPOPT, OSQP, Matplotlib |
 
 ## Planned examples
 
 | Module | Example | Planned implementation | Planned tools |
 | --- | --- | --- | --- |
 | 10 | Tune the ball controller | Change one horizon or cost setting at a time and measure settling and control effort. | do-mpc |
-| 10 | Room temperature control | Schedule heating using forecasts for outdoor temperature and electricity prices. Compare cost and time outside the comfort range. | do-mpc |
+| 10 | Heater control, from a metal block to a room | Model heat stored in a wall. | do-mpc (optional) |
 | 10 | Connected water tanks (optional) | Predict flow between two tanks and adjust the pump after demand rises. Measure recovery and overflow. | do-mpc |
 | 11 | Track a line and a circle | Give the controller a target position and velocity for each future sample. Compare tracking error against a fixed target across the horizon. | do-mpc |
 | 11 | Battery energy management (optional) | Schedule charging and discharging using forecasts for solar generation, demand and electricity prices. | CVXPY, OSQP |

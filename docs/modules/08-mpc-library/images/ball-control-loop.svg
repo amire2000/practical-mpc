@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 220" role="img" aria-labelledby="title desc">
+  <title id="title">Module 08 ball control loop</title>
+  <desc id="desc">The stop target enters do-mpc. Its motion model predicts candidate states and the controller applies the first acceleration to the simulated ball. Updated position and velocity return below the forward path.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#2d3142"/>
+    </marker>
+  </defs>
+  <rect width="710" height="220" rx="12" fill="#f5f5f5"/>
+  <g fill="none" stroke="#2d3142" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M25 87H178"/>
+    <path d="M360 87H530"/>
+    <path d="M610 123V170H270V125"/>
+  </g>
+  <rect x="180" y="51" width="180" height="72" rx="8" fill="#bf4520"/>
+  <rect x="532" y="51" width="156" height="72" rx="8" fill="#fff" stroke="#2d3142"/>
+  <g font-family="system-ui, sans-serif" font-size="17" text-anchor="middle" fill="#2d3142">
+    <text x="100" y="53">Stop target</text>
+    <text x="100" y="75">10 m, 0 m/s</text>
+    <text x="270" y="80" fill="#fff">do-mpc controller</text>
+    <text x="270" y="103" fill="#fff">Uses motion model</text>
+    <text x="445" y="53">First acceleration</text>
+    <text x="445" y="75">held for 0.2 s</text>
+    <text x="610" y="80">Simulated ball</text>
+    <text x="610" y="103">Advances one step</text>
+    <text x="440" y="198">Updated position and velocity</text>
+  </g>
+</svg>

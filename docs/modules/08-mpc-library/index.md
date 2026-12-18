@@ -10,11 +10,41 @@ By the end, you will be able to
 
 ---
 
+## Recap the ball and its controller
+
+The ball moves along one line. The goal is to reach the marker at **10 m** and stop there.
+
+| Part | What it means in this example |
+| --- | --- |
+| **State** | Position in metres and signed velocity in metres per second. |
+| **Command** | Acceleration in metres per second squared, held for 0.2 s. |
+| **Motion model** | Given the current state and an acceleration, predict the state one sample later. Repeat this update to predict a full trajectory. |
+| **Controller** | Use those predictions to choose an acceleration sequence that approaches the marker, slows down, and respects the acceleration and velocity bounds. |
+
+The [one-step motion equations](#define-one-sample-of-motion) explain how the state changes. The [feedback loop](#run-the-feedback-loop) shows how the controller uses the model a sample at a time.
+
+---
+
 ## Choose do-mpc
 
-In Module 05, you listed possible accelerations, predicted their effects and picked a sequence. Here you tell **do-mpc** what the ball can do and what you want it to achieve. The solver can choose any acceleration in the allowed interval, including values between the three commands used in the search.
+**do-mpc** is a Python library for building and running a model predictive controller. In Module 05, you generated a list of possible acceleration sequences and scored them yourself. Here you describe the same control problem to do-mpc. The solver can choose any acceleration between −2 and +2 m/s², including values between the three commands used in the earlier search.
 
-do-mpc assembles the horizon problem from your model, objective and bounds. CasADi represents the equations symbolically and supplies derivatives, and IPOPT uses those derivatives to solve the problem. You set up the controller once, then ask it for a command at each sample. [do-mpc getting-started guide](https://www.do-mpc.com/en/latest/getting_started.html)
+### What you give do-mpc
+
+| You define | In this example |
+| --- | --- |
+| **Motion model** | How position and velocity change during one 0.2 s sample at a given acceleration. |
+| **Horizon** | Five future acceleration commands, covering one second. |
+| **Objective** | Approach the 10 m marker and slow down. |
+| **Bounds** | Keep acceleration and signed velocity within their allowed ranges. |
+
+### What happens at setup and at each sample
+
+1. **Set up once.** do-mpc connects copies of your one-step model across the horizon and adds the objective and bounds. CasADi represents these equations and supplies derivatives for IPOPT.
+2. **Solve at each sample.** Pass the current position and velocity to `make_step()`. IPOPT solves for the acceleration sequence across the horizon. do-mpc returns the first acceleration.
+3. **Apply and measure.** Your Python loop applies that acceleration to the simulated ball for 0.2 s. It reads the updated position and velocity and passes them to the next `make_step()` call.
+
+For example, if `make_step()` returns 1.5 m/s², apply that acceleration for **one sample**. The next call starts from the updated state and can choose a different acceleration. [do-mpc getting-started guide](https://www.do-mpc.com/en/latest/getting_started.html)
 
 ---
 
@@ -82,13 +112,47 @@ Use the same score at each of those states, $(p-10)^2+0.5v^2$. The stage cost at
 
 Pass a two-row column vector containing the latest position and velocity to `make_step()`. It solves the horizon problem and returns the first acceleration. Apply it for one sample, then pass the updated state back in. The demo checks solver success and the returned command before advancing the ball.
 
-```mermaid
-flowchart LR
-    State[Measure position and velocity] --> Solve[Solve with make_step]
-    Solve --> Apply[Apply first acceleration]
-    Apply --> Advance[Advance ball one sample]
-    Advance --> State
+![The stop target enters do-mpc, which uses the motion model to plan. Its first acceleration goes to the simulated ball. The updated position and velocity return to do-mpc along the lower arrow.](images/ball-control-loop.svg)
+
+The motion model runs inside the prediction for several future samples. The simulated ball advances by just one sample before feeding its updated state back to the controller.
+
+### Worked first decision
+
+The ball starts at rest at 0 m. Use the same controller as the full example and stop after one sample to see what changes.
+
+1. Create a NumPy column with shape `(2, 1)`: position in metres on the first row and signed velocity in m/s on the second.
+2. Set `x0` to that state and call `set_initial_guess()` to seed the first optimization.
+3. Call `make_step(state)` to solve. Use `.item()` to extract the first acceleration in m/s² from its one-element result.
+4. Check solver success and apply the command for one 0.2 s sample.
+
+Run from the repository root after installing the course MPC dependencies with `uv sync --locked --extra mpc`.
+
+```bash
+PYTHONPATH=examples/08-mpc-library/ball-controller .venv/bin/python - <<'PY'
+import numpy as np
+from control_ball import DT, build_controller, simulate
+
+state = np.array([[0.0], [0.0]])
+controller = build_controller(speed_limit=2.0)
+controller.x0 = state
+controller.set_initial_guess()
+
+acceleration = controller.make_step(state).item()
+if not controller.solver_stats["success"]:
+    raise RuntimeError(controller.solver_stats["return_status"])
+
+position, velocity = simulate(*state[:, 0], acceleration, DT)
+print(f"First acceleration: {acceleration:.3f} m/s²")
+print(f"After {DT:.1f} s: position = {position:.3f} m, velocity = {velocity:.3f} m/s")
+PY
 ```
+
+```text
+First acceleration: 2.000 m/s²
+After 0.2 s: position = 0.040 m, velocity = 0.400 m/s
+```
+
+For the next decision, pass the updated position and velocity to `make_step()` on the same controller. The full example below repeats this loop and checks that each acceleration and updated velocity stays within bounds.
 
 ```python
 --8<-- "examples/08-mpc-library/ball-controller/control_ball.py:feedback"
